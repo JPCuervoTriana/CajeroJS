@@ -1,0 +1,267 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:#f4f6f5;
+    color:#222;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    background:white;
+}
+
+.imagen{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    margin-right:10px;
+}
+.logo h2{
+    color:#0c8f5a;
+}
+
+.logo span{
+    font-size:12px;
+    color:#777;
+}
+
+nav a{
+    margin:0 15px;
+    cursor:pointer;
+}
+
+nav .active{
+    color:#0c8f5a;
+    border-bottom:2px solid #0c8f5a;
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+.btn-main{
+    background:#0c8f5a;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.btn-outline{
+    border:1px solid #0c8f5a;
+    background:white;
+    color:#0c8f5a;
+    padding:10px 18px;
+    border-radius:10px;
+}
+
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:80px 60px;
+    background:linear-gradient(135deg,#e8f5ef,#ffffff);
+    position:relative;
+    overflow:hidden;
+}
+
+.hero-content{
+    max-width:500px;
+}
+
+.hero h1{
+    font-size:42px;
+}
+
+.hero h1 span{
+    color:#0c8f5a;
+}
+
+.hero p{
+    margin:20px 0;
+    color:#555;
+}
+
+.tag{
+    background:#d8f3e8;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.hero-buttons button{
+    margin-right:10px;
+}
+
+.features{
+    display:flex;
+    margin-top:30px;
+}
+
+.features div{
+    background:white;
+    padding:12px 15px;
+    margin-right:10px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.carousel{
+    width:500px;
+    height: 500px;
+    position:absolute;
+    bottom:20px;
+    right:20px;
+}
+
+
+.products{
+    padding:80px 60px;
+    text-align:center;
+}
+
+.products h2{
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#666;
+    margin-bottom:40px;
+}
+
+/* GRID MEJORADO */
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+}
+
+/* CARD PRO */
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    width:320px;
+    text-align:left;
+    box-shadow:0 15px 40px rgba(0,0,0,0.06);
+    transition:0.3s;
+    position:relative;
+    overflow:hidden;
+}
+
+/* EFECTO HOVER PRO */
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 25px 60px rgba(0,0,0,0.1);
+}
+
+/* CARD DESTACADA */
+.highlight{
+    border:2px solid #0c8f5a;
+    transform:scale(1.05);
+}
+
+/* ICONO */
+.icon{
+    width:50px;
+    height:50px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:12px;
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+/* INFO GRID */
+.info{
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+}
+
+/* BOTON CARD */
+.card-btn{
+    width:100%;
+    margin-top:20px;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#0c8f5a;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card-btn:hover{
+    background:#0a6f47;
+}
+
+/* COLORES (SI NO LOS TENÍAS) */
+.green{ color:#0c8f5a;}
+.blue{ color:#2a7de1;}
+.purple{ color:#7a4de8;}
+
+.green-bg{ background:#d8f3e8;}
+.blue-bg{ background:#dbe9ff;}
+.purple-bg{ background:#efe6ff;}
+.orange-bg{ background:#ffe6cc;}
+
+.cta{
+    background:#0c8f5a;
+    color:white;
+    text-align:center;
+    padding:60px;
+}
+
+.cta button{
+    margin-top:15px;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    color:#777;
+}
+
+
+/* Clase que se activará al hacer clic */
+.card.selected {
+    transform: scale(1.1); /* Se agranda un 10% */
+    border: 3px solid #0c8f5a; /* Borde verde fuerte */
+    background-color: #f0fff4; /* Un fondo verde muy clarito */
+    box-shadow: 0 20px 50px rgba(12, 143, 90, 0.2); /* Sombra verde */
+    z-index: 10; /* Asegura que quede por encima de las otras */
+}
+
+/* Suavizamos la transición para que no sea un salto brusco */
+.card {
+    transition: transform 0.4s ease, border 0.3s ease, background-color 0.3s ease;
+    cursor: pointer;
+}
+.green-bg {
+    background-color: #d8f3e8; /* El color de fondo que ya tenías */
+    color: #0c8f5a;            /* El color del texto (Verde corporativo) */
+    font-weight: bold;         /* Opcional: para que resalte más */
+}
+.blue-bg {
+    background-color: #dbe9ff; /* Fondo azul clarito */
+    color: #2a7de1;            /* Texto azul corporativo */
+    font-weight: bold;
+}
+.orange-bg {
+    background-color: #ffe6cc; /* Fondo naranja clarito */
+    color: #d97706;            /* Texto naranja corporativo */
+    font-weight: bold;
+}

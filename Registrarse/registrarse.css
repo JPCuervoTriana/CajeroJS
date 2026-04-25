@@ -1,0 +1,198 @@
+/* Reset y Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top right, #22c55e, #0f172a 70%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Efecto Glassmorphism para la caja */
+.form-box {
+  background: rgba(255, 255, 255, 0.98);
+  padding: 40px;
+  border-radius: 28px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.header-form {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header-form h1 {
+  color: #059669;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.header-form p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Diseño de Inputs Mejorado */
+.input-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #1e293b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input-group label i {
+    margin-right: 5px;
+    color: #10b981;
+}
+
+.input-group input,
+.input-group select {
+  width: 100% !important;
+  padding: 14px;
+  border-radius: 12px;
+  border: 2px solid #f1f5f9;
+  background: #f8fafc;
+  font-size: 15px;
+  color: #334155;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animación al hacer foco */
+.input-group input:focus,
+.input-group select:focus {
+  outline: none;
+  border-color: #10b981;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Filas dinámicas */
+.row {
+  display: flex;
+  gap: 15px;
+}
+
+.row .input-group {
+  flex: 1;
+}
+
+/* Alertas y Notas */
+.info {
+  background: #ecfdf5;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #065f46;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Botón Fintech */
+button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+  background: #10b981;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+button:hover {
+  background: #059669;
+  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Link Inferior */
+.login-link {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.login-link a {
+  color: #10b981;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* Responsivo */
+@media (max-width: 500px) {
+  .row {
+    flex-direction: column;
+    gap: 0;
+  }
+  .form-box {
+      padding: 25px;
+  }
+}
+
+/* Oculta los pasos por defecto */
+.step-container {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+/* Solo muestra el que tiene la clase active */
+.step-container.active {
+    display: block;
+}
+
+.step-header {
+    font-size: 12px;
+    font-weight: bold;
+    color: #10b981;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.btns-group {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-back {
+    background: #e2e8f0;
+    color: #475569;
+    flex: 1;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(10px); }
+    to { opacity: 1; transform: translateX(0); }
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro - Mi Plata</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="registrarse.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="form-box">
+    <div class="header-form">
+        <h1>Mi Plata</h1>
+        <p>Crea tu cuenta en el banco digital del futuro</p>
+    </div>
+
+    <div id="alertaRegistro" class="alert" style="display:none;"></div>
+
+    <form id="formRegistro">
+    <div class="step-container active" id="step1">
+        <div class="step-header">Paso 1 de 3: Identidad</div>
+        <div class="row">
+            <div class="input-group">
+                <label><i class="fa-solid fa-address-card"></i> Tipo de ID</label>
+                <select id="selectTipoId"><option>Cédula</option><option>Pasaporte</option></select>
+            </div>
+            <div class="input-group">
+                <label>Número de ID</label>
+                <input type="text" id="inputIdentificacion" placeholder="1000234567">
+            </div>
+        </div>
+        <div class="input-group">
+            <label><i class="fa-solid fa-user"></i> Nombre completo</label>
+            <input type="text" id="inputNombre" placeholder="Carlos Martínez">
+        </div>
+        <button type="button" class="btn-next" onclick="nextStep(2)">Siguiente <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+
+    <div class="step-container" id="step2">
+        <div class="step-header">Paso 2 de 3: Seguridad</div>
+        <div class="row">
+            <div class="input-group"><label>Celular</label><input type="text" id="inputCelular"></div>
+            <div class="input-group"><label>Usuario</label><input type="text" id="inputUsuario"></div>
+        </div>
+        <div class="row">
+            <div class="input-group"><label>Contraseña</label><input type="password" id="inputPassword"></div>
+            <div class="input-group"><label>Confirmar</label><input type="password" id="inputConfirmarPassword"></div>
+        </div>
+        <div class="btns-group">
+            <button type="button" class="btn-back" onclick="nextStep(1)">Atrás</button>
+            <button type="button" class="btn-next" onclick="nextStep(3)">Siguiente</button>
+        </div>
+    </div>
+
+    <div class="step-container" id="step3">
+        <div class="step-header">Paso 3 de 3: Tu Cuenta</div>
+        <div class="input-group">
+            <label>Saldo Inicial ($)</label>
+            <input type="number" id="inputSaldo" placeholder="Ej: 50000">
+        </div>
+        <div class="btns-group">
+            <button type="button" class="btn-back" onclick="nextStep(2)">Atrás</button>
+            <button type="button" id="btnRegistrarse">Finalizar Registro</button>
+        </div>
+    </div>
+</form>
+  </div>
+</div>
+
+<script src="../js/cliente.js"></script>
+<script src="registrarse.js"></script>
+</body>
+</html>

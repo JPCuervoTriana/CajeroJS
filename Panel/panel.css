@@ -1,0 +1,249 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f5f7fa;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  background: #0f172a;
+  color: white;
+  padding: 20px;
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.logo img {
+  width: 60px;
+}
+
+.logo h2 {
+  margin-top: 10px;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 12px;
+  margin: 8px 0;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav .active {
+  background: #22c55e;
+  color: white;
+}
+
+.logout {
+  margin-top: 20px;
+  color: #f87171 !important;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  padding: 30px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.balance-total {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  padding: 20px;
+  border-radius: 12px;
+  color: white;
+}
+
+.balance-total h2 {
+  margin-top: 5px;
+}
+
+/* Cards */
+.cards {
+  display: flex;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.card {
+  flex: 1;
+  padding: 20px;
+  border-radius: 15px;
+  color: white;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Colores de tarjetas */
+.green {
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+}
+
+.dark {
+  background: linear-gradient(135deg, #1e293b, #334155);
+}
+
+.gold {
+  background: linear-gradient(135deg, #facc15, #eab308);
+  color: #000;
+}
+
+/* Activity */
+.activity {
+  margin-top: 40px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.transaction {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.positive {
+  color: #22c55e;
+}
+
+.negative {
+  color: #ef4444;
+}
+
+#zonaDinamica {
+  margin-top: 30px;
+
+  background: linear-gradient(135deg, #06b6d4, #0891);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.nav-link-custom {
+  display: block;
+  padding: 12px 15px;
+  margin: 5px 0;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.nav-link-custom:hover {
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+}
+
+.nav-link-custom.active {
+  background: #22c55e;
+  color: white;
+  font-weight: bold;
+}
+
+.logout:hover {
+  background: rgba(239, 68, 68, 0.1) !important;
+  color: #ef4444 !important;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+#zonaDinamica label,
+#zonaDinamica p:not(#resumenUsado):not(#resumenDisponible):not(#resumenCupoTotal),
+#zonaDinamica .form-label,
+#zonaDinamica select,
+#zonaDinamica input {
+    color: #1e293b !important;
+}
+/* Estos van después y sobreescriben */
+#resumenCupoTotal {
+    color: #1e293b !important;
+}
+
+#resumenUsado {
+    color: #dc3545 !important;
+}
+
+#resumenDisponible {
+    color: #16a34a !important;
+}
+
+#zonaDinamica span.text-danger {
+    color: #dc3545 !important;
+}
+
+#zonaDinamica span.text-success {
+    color: #16a34a !important;
+}
+
+.btn-verde {
+    background-color: #22c55e;
+    color: white !important;
+    border: none;
+}
+
+.btn-verde:hover {
+    background-color: #16a34a;
+    color: white !important;
+}
+
+.btn-verde:active,
+.btn-verde:focus {
+    background-color: #15803d;
+    color: white !important;
+    box-shadow: none;
+}
+
+.btn-rounded {
+    border-radius: 10px;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #475569;
+    color: white !important;
+    border-color: #475569;
+}
+
+.active-sub {
+    background-color: #22c55e !important;
+    color: white !important;
+    border-color: #22c55e !important;
+}

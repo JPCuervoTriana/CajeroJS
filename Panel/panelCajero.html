@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Plata - Dashboard</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+
+  <div class="container-fluid p-0 d-flex" style="min-height: 100vh;">
+
+    <aside class="sidebar d-flex flex-column" style="width: 260px; background: #0f172a; color: white;">
+      
+      <div class="logo py-4 text-center border-bottom border-secondary">
+  <a href="panelcajero.html" style="text-decoration: none;">
+    <img src="logo.jpeg" alt="Mi Plata" style="width:60px; border-radius:8px; cursor: pointer;">
+    <h2 class="mt-2 mb-0 text-white fs-5 fw-bold">Mi Plata</h2>
+  </a>
+</div>
+
+      <div>
+        <span id="saldoMostrado" style="display:none;"></span>
+      </div>
+
+      <nav class="px-2 flex-grow-1 mt-3">
+        <a href="#" id="linkSaldo" class="nav-link-custom active"><i class="fa-solid fa-wallet me-2"></i> Mi Saldo</a>
+        <a href="#" id="linkConsignar" class="nav-link-custom"><i class="fa-solid fa-circle-arrow-down me-2"></i> Consignar</a>
+        <a href="#" id="linkRetirar" class="nav-link-custom"><i class="fa-solid fa-hand-holding-dollar me-2"></i> Retirar</a>
+        <a href="#" id="linkMovimientos" class="nav-link-custom"><i class="fa-solid fa-list-ul me-2"></i> Movimientos</a>
+        <a href="#" id="linkTransferir" class="nav-link-custom"><i class="fa-solid fa-shuffle me-2"></i> Transferir</a>
+        <a href="#" id="linkTC" class="nav-link-custom"><i class="fa-solid fa-credit-card me-2"></i> Tarjeta Crédito</a>
+        <a href="#" id="linkPerfil" class="nav-link-custom"><i class="fa-solid fa-user-gear me-2"></i> Mi Perfil</a>
+      </nav>
+
+      <div class="px-2 pb-4">
+        <a href="#" id="linkCerrarSesion" class="nav-link-custom logout text-danger">
+            <i class="fa-solid fa-right-from-bracket me-2"></i> Cerrar sesión
+        </a>
+      </div>
+    </aside>
+
+    <main class="flex-grow-1 p-4" style="background:#f5f7fa; overflow-y: auto;">
+
+    <header class="mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div>
+    <h1 class="fs-3 fw-bold text-dark">
+        Hola, <span id="saludoNombre" class="text-success">...</span> 👋
+    </h1>
+    <p class="text-muted small mb-0">Bienvenido a tu banca digital personal.</p>
+    <p class="text-muted small">
+        <span id="userNombreCompleto" class="fw-bold"></span> 
+        &nbsp;•&nbsp; 
+        <span id="userUsuarioLabel" class="text-success"></span>
+    </p>
+</div>
+
+    <nav class="d-flex flex-wrap gap-2 align-items-center">
+        <a href="#" onclick="linkSaldo.click()" class="btn btn-sm btn-outline-secondary btn-rounded">
+            <i class="fa-solid fa-wallet me-1"></i> Saldo
+        </a>
+        <a href="#" onclick="linkConsignar.click()" class="btn btn-sm btn-outline-secondary btn-rounded">
+            <i class="fa-solid fa-circle-arrow-down me-1"></i> Consignar
+        </a>
+        <a href="#" onclick="linkRetirar.click()" class="btn btn-sm btn-outline-secondary btn-rounded">
+            <i class="fa-solid fa-hand-holding-dollar me-1"></i> Retirar
+        </a>
+        <a href="#" onclick="linkMovimientos.click()" class="btn btn-sm btn-outline-secondary btn-rounded">
+            <i class="fa-solid fa-list-ul me-1"></i> Movimientos
+        </a>
+        <a href="#" onclick="linkTransferir.click()" class="btn btn-sm btn-outline-secondary btn-rounded">
+            <i class="fa-solid fa-shuffle me-1"></i> Transferir
+        </a>
+        <a href="#" onclick="linkTC.click()" class="btn btn-sm btn-outline-secondary btn-rounded">
+            <i class="fa-solid fa-credit-card me-1"></i> TC
+        </a>
+        <a href="#" onclick="linkPerfil.click()" class="btn btn-sm btn-verde btn-rounded">
+            <i class="fa-solid fa-user-gear me-1"></i> <span id="userName">...</span>
+        </a>
+        <a href="#" onclick="linkCerrarSesion.click()" class="btn btn-sm btn-outline-danger btn-rounded">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </a>
+    </nav>
+</header>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm text-white p-2" 
+               style="background: linear-gradient(135deg, #22c55e, #16a34a); border-radius:18px;">
+            <div class="card-body">
+              <div class="text-white-50 text-uppercase small fw-bold mb-1">Cuenta de Ahorros</div>
+              <div class="fs-3 fw-bold mb-2">$<span id="saldoAhorrosCard">0</span></div>
+              <div class="text-white-50 small"><i class="fa-solid fa-circle-check"></i> Activa</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm text-white p-2" id="cardCorriente"
+               style="background: linear-gradient(135deg, #1e293b, #334155); border-radius:18px;">
+               </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm text-white p-2" id="cardTC"
+               style="background: linear-gradient(135deg, #7c3aed, #4f46e5); border-radius:18px;">
+               </div>
+        </div>
+      </div>
+
+ <div class="mt-2" style="min-height:400px;">
+    <div id="zonaDinamica">
+       <p class="text-muted">Preparando tu panel...</p>
+        </div>
+</div>
+           
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script src="banco.js"></script>
+<script src="moduloAhorros.js"></script>
+<script src="moduloCorriente.js"></script>
+<script src="moduloTC.js"></script>
+<script src="moduloUI.js"></script>
+
+
+<script src="moduloEventos.js"></script>
+<script src="panelcajero.js"></script>
+</body>
+</html>
